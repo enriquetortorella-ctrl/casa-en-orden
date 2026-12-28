@@ -1,0 +1,169 @@
+<!doctype html><html lang="es-AR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>Casa en orden</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf9f5;color:#203f37;font:16px/1.5 'Segoe UI',sans-serif}main,header{width:min(1120px,92%);margin:auto}header,.row,nav,.line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row{justify-content:space-between}header{padding:22px 0}.brand{font:bold 24px Georgia;letter-spacing:-1px;display:flex;align-items:center;gap:10px}button,select,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #d9dfd9;border-radius:10px;padding:10px 14px;max-width:100%}button{cursor:pointer;font-weight:600;font-size:14px}button:hover{filter:brightness(.95);border-color:#78988b}.primary,.active{background:#204f42;color:white;border-color:#204f42}.plain{background:transparent;border-color:transparent}.hero{background:#e6ede2;border-radius:24px;position:relative;overflow:hidden;padding:36px 40px}.hero svg{position:absolute;bottom:0;right:0;width:45%}.intro{position:relative;width:56%}h1,h2,h3,p{margin:0 0 10px}h1,h2{font:normal 44px/1.12 Georgia;letter-spacing:-1.5px}h2{font-size:29px;letter-spacing:-.7px}h3{font-size:17px}p,small,footer{color:#597067}small{font-size:13px}.kicker{font-size:11px;letter-spacing:2px;font-weight:bold;margin-bottom:12px}.accent{background:#a94227;color:white;border:0;margin-top:10px;padding:13px 19px}.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 26px;gap:14px}.card,.panel,dialog{background:white;border:1px solid #e2e5de;border-radius:17px;padding:20px}.card b{display:block;font-size:26px;letter-spacing:-.7px;margin:4px 0;overflow-wrap:anywhere}.card strong{font-size:14px}.track{height:6px;background:#e7ece7;border-radius:5px;overflow:hidden;margin-top:11px}.track div{background:#438267;height:100%}nav{gap:22px;border-bottom:1px solid #ddd;margin-bottom:20px}nav button{border:none;border-radius:0;background:none;padding:12px 2px;color:#62726d;border-bottom:3px solid transparent;font-size:16px}nav .active{background:none;color:#204f42}footer{font-size:13px;text-align:center;padding:24px}.panel{padding:26px}.rooms{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}.rooms button{border-radius:30px}.ideas,.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.idea,.task{display:flex;align-items:center;gap:12px;text-align:left;padding:13px;border:1px solid #e1e6e1;border-radius:12px;overflow-wrap:anywhere}.idea{cursor:pointer}.idea:has(:checked){background:#edf4ec}.task{margin-top:10px}.task button{text-align:left;flex:1;min-width:0;overflow-wrap:anywhere;padding:4px}.task small,.idea small{display:block;font-weight:400}.task b{font-size:14px;max-width:30%}input[type=checkbox]{width:19px;height:19px;accent-color:#275945;flex:none}.tag{font-size:12px;padding:4px 10px;background:#edf2ef;border-radius:24px}.p0,.danger{background:#ffeae2;color:#9b361b}.p1{background:#fff2d2;color:#855711}.p2{background:#e6f1e8}.actions{margin-top:18px}.empty{padding:30px 0;text-align:center}dialog{color:inherit;width:min(530px,94%);padding:26px}dialog::backdrop{background:#152e2866}label{font-weight:600;font-size:14px;display:block;min-width:0}label input:not([type=checkbox]),label select,textarea{display:block;width:100%;margin:5px 0 10px;font-weight:400}select{font-size:14px}#toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);padding:12px 20px;background:#183b33;color:white;border-radius:14px;z-index:3}#warn{background:#ffecdb;text-align:center}.sum{padding:14px 0;border-bottom:1px solid #ddd;overflow-wrap:anywhere}.panel,button{overflow-wrap:anywhere}
+@media(max-width:800px){.stats{grid-template-columns:1fr 1fr;gap:8px}.hero{padding:24px}.intro{width:100%}.hero svg{position:relative;width:100%;display:block;margin:0 0 -24px}h1{font-size:35px}.panel,.card{padding:15px}.ideas{grid-template-columns:1fr}.card b{font-size:21px}nav{gap:12px}nav button{font-size:14px}.task{flex-wrap:wrap;gap:6px}.task button{flex-basis:75%}.task b{margin-left:auto;max-width:60%}.brand{font-size:21px}header{gap:6px;padding:14px 0}header button{padding:9px}.rooms button{padding:8px 11px}.line{gap:6px}select{padding:9px}.line select{flex:1;min-width:125px}dialog{padding:16px}}
+.estimate{padding:16px;background:#eff4ec;border-radius:13px;margin:12px 0;overflow-wrap:anywhere}.estimate a{color:#205645;font-size:13px}.estimate p{margin:8px 0}.estimate summary{cursor:pointer;font-weight:600}input:read-only[type=number]{background:#edece6}dialog{max-height:92dvh}</style>
+<main id="gate" style="max-width:540px;margin:12vh auto"><section class="panel"><div class="kicker">ACCESO PRIVADO</div><h1>Casa en orden</h1><p id="access">Para ver y actualizar el tablero, abrí el enlace que te compartieron o pegalo acá.</p><form id="enter"><label>Enlace privado<input type="password" id="invite" required autocomplete="off" placeholder="Pegá el enlace completo"></label><button class="primary">Abrir tablero</button></form></section></main><div hidden id="app">
+<div id="warn"></div><header><div class="brand"><svg width="36" height="36" viewBox="0 0 36 36"><path fill="#245648" d="M2 15L18 2 34 15V33H2Z"/><path fill="none" stroke="#fff" stroke-width="3" d="M10 20l6 6 10-12"/></svg>Casa en orden</div><div class="line"><button class="plain" onclick="share()">Compartir</button><button class="primary" onclick="edit()">＋ Nueva tarea</button></div></header><div style="text-align:center;margin:0 auto 12px" id="status" aria-live="polite"></div>
+<main><section class="hero">
+<svg viewBox="0 0 500 260" aria-hidden="true">
+<circle cx="339" cy="97" r="78" fill="#f4c688"/><path fill="#bbceb5" d="M0 260Q124 93 263 196Q423 110 500 93V260"/>
+<g id="tree"><path fill="#638975" d="M60 224Q17 207 54 93Q77 27 96 144Q115 222 60 224"/><path stroke="#274d40" stroke-width="4" fill="none" d="M70 246V125M70 181l16-25M70 204l-21-30"/></g><use href="#tree" transform="translate(361 -39) scale(1.14)"/>
+<path fill="#8cac8e" d="M0 260Q240 178 500 215V260"/>
+<path fill="#a85b3f" d="M163 43h25v70h-25z"/><path fill="#fdf4db" d="M115 120l91-80 91 80v107H115Z"/><path fill="#e0bd8f" d="M294 122h120v105H294z"/><path fill="#c66e49" d="M206 36h143l79 91H295Z"/><path fill="none" stroke="#28493e" stroke-width="9" d="M98 133l108-97 93 91h129"/>
+<path stroke="#ae5538" stroke-width="2" d="M239 45l66 74M268 45l66 74M297 45l66 74M326 45l66 74"/>
+<g fill="#325b51" stroke="#fff7de" stroke-width="5"><path d="M136 148h43v49h-43zM316 147h76v51h-76z"/><circle cx="206" cy="97" r="17"/></g><path stroke="#fff7de" stroke-width="3" d="M157 148v49M354 147v51M316 168h76M136 168h43"/><path fill="#ac4a2b" d="M202 227v-68a24 24 0 0 1 48 0v68Z"/><circle cx="238" cy="187" r="3" fill="#ffdb84"/>
+<path fill="#f0d7ae" d="M197 227h58l62 33H152Z"/><path fill="#356451" d="M38 242q0-47 38-31q20-52 55-2q27-10 42 28ZM281 238q-5-45 41-25q23-44 55-2q38-47 69-4q33-12 54 28Z"/><path stroke="#345c4b" fill="none" stroke-width="2" d="M94 41q9-1 14 6q4-9 14-9M385 56q8 0 12 6q5-8 14-8"/>
+</svg>
+<div class="intro"><div class="kicker">MI CASA &nbsp; / &nbsp; PLAN DE TRABAJO</div><h1 id="headline"></h1><p id="hint"></p><button class="accent" id="go"></button></div></section>
+<section class="stats" id="stats"></section><nav id="tabs"></nav><section class="panel" id="view"></section>
+<footer>Montos en pesos argentinos · <button class="plain" onclick="backup()">Mis datos y copias</button></footer></main></div>
+<dialog id="modal"></dialog><div hidden id="toast"></div>
+<script>
+const $=id=>document.getElementById(id),esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),money=n=>'$ '+n.toLocaleString('es-AR',{maximumFractionDigits:2})
+const types=['Reparación','Instalación','Terminaciones','Muebles','Compra','Orden','Decoración','Otro'],prior=['Alta','Media','Baja'],states=['Pendiente','En curso','Hecha']
+const guides={
+'Cocina':[['Reparar pérdidas bajo la pileta',0,0],['Colocar alacenas o bajo mesada',3,1],['Completar el revestimiento',2,1],['Organizar la despensa',5,2]],
+'Baño':[['Resolver pérdidas de agua',0,0],['Instalar el extractor',1,1],['Colocar mampara o cortina',4,1],['Poner espejo y accesorios',1,2]],
+'Living':[['Instalar luces',1,1],['Definir dónde va cada mueble',5,1],['Colocar cortinas',1,2],['Armar la biblioteca',3,2]],
+'Dormitorio':[['Armar la cama',3,1],['Completar el placard',3,1],['Colocar cortinas',1,1],['Agregar mesas de luz',3,2]],
+'Lavadero':[['Revisar el desagüe',0,0],['Conectar el lavarropas',1,1],['Instalar un tender',1,1],['Incorporar estantes',3,2]],
+'Exterior':[['Reparar filtraciones del techo',0,0],['Asegurar el portón',0,0],['Iluminar el acceso',1,1],['Acomodar el jardín',5,2]],
+'General':[['Revisar cerraduras',0,0],['Resolver humedades',0,0],['Completar pisos',2,1],['Retirar restos de obra',5,1]]}
+const common=[['Terminar la pintura',2,2],['Colocar zócalos',2,2],['Revisar luces y enchufes',1,1],['Ajustar puertas y ventanas',0,1]]
+let data,prices,tab=2,room,filters=[0,0,0,0,0],timer
+const validAmount=x=>x===null||Number.isFinite(x)&&x>=0
+function verify(d){
+if(!Array.isArray(d.rooms)||!d.rooms.length||!d.rooms.every(x=>typeof x==='string'&&x.trim())||!Array.isArray(d.seen)||!d.seen.every(x=>d.rooms.includes(x))||!validAmount(d.limit)||!Array.isArray(d.tasks)||!d.tasks.every(t=>typeof t.name==='string'&&t.name.trim()&&typeof t.note==='string'&&d.rooms.includes(t.room)&&[t.p,t.s,t.k].every(Number.isInteger)&&prior[t.p]&&states[t.s]&&types[t.k]&&validAmount(t.cost)&&validAmount(t.paid)))throw Error()
+return d}
+const links={"rev":"https://www.pintureriagiannoni.com/revestimiento-classic-stone-revear-25-kg","rev2":"https://arg.sika.com/content/dam/dms/ar-revear/f/revear-classic-stone.pdf#page=1","kit":"https://www.leplac.com/productos/muebles-de-cocina-2-00-bajo-mesada-alacena-melamina/","door":"https://www.easy.com.ar/aberturas/puertas-de-interior/puertas-placas","mam":"https://sanitariosillia.com.ar/producto/mampara-ducha-fija-desde-suelo-bergen-80cm-gorena/","piso":"https://www.iprofesional.com/finanzas/463621-pisos-flotantes-cuanto-cuestan-en-2026-cuanto-sale-colocarlos-por-m2","zoc":"https://gualasd.com.ar/product/zocalo-moldurado-atenneas-7-8-cm-mdf-prepintado-blanco/","mol":"https://www.mercadolibre.com.ar/moldura-telgopor-techo-pared-interior-cornisa-at58-pack-10-m/up/MLAU188572769","tol":"https://www.colombanomuebles.com.ar/productos/mueble-de-bano-tolva-colgante-organizador-gaudi-1-pta-1mts-6yqxo/","electric":"https://jouletecnologia.com.ar/landings/precio-instalacion-spot-led/","decor":"https://dnaturalok.mitiendanube.com/productos/recibidor-nordico-moderno/","puertamo":"https://www.solvy.com.ar/cuanto-sale/carpintero","ducha":"https://www.solvy.com.ar/cuanto-sale/plomero","mano":"https://facturel.com.ar/precios-mano-de-obra-pintura.html","pint":"https://pintureriasagitario.com.ar/producto/pintura-interior-latex-alba-mate-10-litros/","ext2":"https://www.chamtacpintoresencordoba.com/precio-pintura-cordoba-por-m2/precio-m2-cordoba-revestimiento-plastico"}
+links.granito='https://www.brinteriores.com.ar/blog/cuanto-cuesta-remodelar-una-cocina/'
+links.instalacion='https://servidos.ar/servicios/cocinas/buenos-aires'
+function calc(code,q){
+let [,unit,m,l,low,high]=prices[code],buckets=code==='revear'?Math.ceil(q*2.1/25):0,mat=Math.round(q*m)+150000*buckets,labor=Math.round(q*l)
+return {unit,mat,labor,buckets,total:mat+labor,low:Math.min(mat+labor,Math.round(low*q)),high:Math.max(mat+labor,Math.round(high*q))}}
+function modeled(t){return Object.hasOwn(prices,t.code)&&Array.isArray(prices[t.code])&&Number.isFinite(t.qty)&&t.qty>0}
+function autoPrice(t){return modeled(t)&&t.auto&&t.cost===calc(t.code,t.qty).total}
+function ownRate(t){return t.code==='zocalo'?3500:t.code==='moldura'?4000:t.code==='puerta'?110000:t.code==='piso'?12000:t.code==='luces'?32000:0}
+function who(t){return ownRate(t)?' · Lo hago yo':t.room==='Baño'||['pintura','revear','cocina','mesada'].includes(t.code)?' · A contratar':''}
+function scenario(a){
+let g=a.filter(autoPrice),bound=k=>sum(a,t=>autoPrice(t)?Math.max(0,calc(t.code,t.qty)[k]-t.paid):rest(t))
+let own=g.filter(ownRate),saving=sum(own,t=>Math.round(t.qty*ownRate(t)))
+return '<div class="estimate"><div class="kicker">PRESUPUESTO ORIENTATIVO · 28 DIC 2026</div><h2>'+money(sum(a,rest))+' por cubrir</h2><p>Rango estimado de '+money(bound('low'))+' a '+money(bound('high'))+'. '+g.length+' tareas con precios de referencia y '+unknown(a)+' sin monto.</p>'+(own.length?'<p><b>Lo hago yo · Materiales y ahorro</b><br>'+money(sum(own,rest))+' por cubrir en materiales. Ahorro estimado en colocación de '+money(saving)+'.</p>':'')+'<details><summary>Medidas, costos y fuentes</summary><p>Las cantidades iniciales son supuestos. Tocá cualquier tarea para cambiar la cantidad o reemplazar el cálculo por un precio real. Los extremos combinan precios bajos o altos con las mismas medidas. Los importes manuales se mantienen fijos.</p><p>Referencias argentinas con foco en CABA y GBA. Para aplicar Revear se usó una tarifa de Córdoba. Los precios incluyen partidas estimadas de materiales e instalación, sin fletes ni imprevistos.</p><p>Antes de pagos, las tareas con cálculo automático suman '+money(sum(g,t=>calc(t.code,t.qty).mat))+' en materiales y compras y '+money(sum(g,t=>calc(t.code,t.qty).labor))+' en mano de obra.</p>'+Object.keys(prices).map(k=>{let items=g.filter(t=>t.code===k);return items.length?'<div class="sum"><div class="row"><strong>'+esc(items[0].name)+'</strong><b>'+money(sum(items,rest))+'</b></div><small>'+items.map(t=>esc(t.room)+' · '+t.qty+' '+prices[k][1]).join(' / ')+'</small><p>'+prices[k][6]+'</p>'+sources(k)+'</div>':''}).join('')+'</details></div>'}
+function sources(code){return prices[code][7].split(' ').filter(Boolean).map(k=>'<a target="_blank" rel="noopener noreferrer" href="'+links[k]+'">'+new URL(links[k]).hostname.replace('www.','')+'</a>').join(' · ')}
+function estimateBox(t){if(!modeled(t))return
+let [n,unit,m,l,lo,hi,desc]=prices[t.code]
+$('amt0').closest('.grid').insertAdjacentHTML('beforebegin','<div class="estimate"><label><input type="checkbox" id="auto"> Calcular según cantidad'+who(t)+'</label><label>Cantidad ('+unit+')<input type="number" id="qty" min="0.01" step="0.01" required value="'+t.qty+'"></label><div id="result"></div><small>'+desc+' '+sources(t.code)+'</small></div>')
+$('auto').checked=autoPrice(t)
+function refresh(){
+let on=$('auto').checked,q=$('qty').valueAsNumber
+$('qty').disabled=!on;$('amt0').readOnly=on
+if(!Number.isFinite(q)||q<=0)return
+let c=calc(t.code,q)
+$('result').innerHTML='<b>'+money(c.total)+' estimados</b><p>'+(c.buckets?c.buckets+' baldes + insumos · ':'')+money(c.mat)+' en compras + '+money(c.labor)+' de mano de obra.<br>Rango de '+money(c.low)+' a '+money(c.high)+'.</p><small>Desmarcá el cálculo para ingresar un precio manual.</small><br>'
+if(on)$('amt0').value=c.total}
+$('auto').onchange=()=>{if(!$('auto').checked&&Number.isNaN($('qty').valueAsNumber))$('qty').value=t.qty;refresh()}
+$('qty').oninput=refresh;refresh()}
+function toast(s){clearTimeout(timer);$('toast').hidden=false;$('toast').textContent=s;timer=setTimeout(()=>$('toast').hidden=true,3000)}
+const rest=t=>t.s===2?0:Math.max(0,t.cost-t.paid),sum=(a,f)=>a.reduce((v,t)=>v+f(t),0),unknown=a=>a.filter(t=>t.s!==2&&t.cost===null).length
+function change(n){if(tab===0)addSelected();tab=n;render();$('tabs').scrollIntoView({behavior:'smooth'})}
+function render(){
+let a=data.tasks,p=a.filter(t=>t.s!==2),high=p.filter(t=>!t.p),done=a.length-p.length,percent=a.length?Math.round(done/a.length*100):0
+$('headline').textContent=!a.length?'¿Por dónde empezamos?':!p.length?'¡Todo listo!':high.length?'¿Qué hacemos primero?':'Un ambiente a la vez.'
+$('hint').textContent=!a.length?'Elegí un ambiente y marcá lo que te falta. Podés agregar precios y decidir prioridades después.':!p.length?'Terminaste todas las tareas que anotaste. Podés seguir recorriendo la casa.':high.length?'Prioridad sugerida · '+high[0].room+' · '+high[0].name:'Revisá lo que podés resolver con la plata disponible.'
+$('go').textContent=!p.length?'Recorrer la casa  →':high.length?'Ver prioridad alta  →':'Planificar gastos  →'
+$('go').onclick=()=>{filters=[0,0,high.length?1:0,0,0];change(!p.length?0:high.length?1:2)}
+$('stats').innerHTML=[['Por hacer',p.length,high.length+' de prioridad alta'],['Avance',percent+'%',done+' de '+a.length+' hechas<div class="track"><div style="width:'+percent+'%"></div></div>'],['Saldo estimado',p.length&&unknown(p)===p.length?'A cotizar':money(sum(p,rest)),p.filter(autoPrice).length+' estimadas · '+unknown(p)+' sin monto'],['Ya pagado',money(sum(a,t=>t.paid||0)),'Incluye adelantos']].map(c=>'<div class="card"><strong>'+c[0]+'</strong><b>'+c[1]+'</b><small>'+c[2]+'</small></div>').join('')
+$('tabs').innerHTML=['Recorrido','Tareas ('+a.length+')','Presupuesto'].map((v,i)=>'<button class="'+(i===tab?'active':'')+'" onclick="filters.fill(0);change('+i+')">'+v+'</button>').join('')
+;[guide,list,budget][tab]()}
+const opts=(a,n)=>a.map((v,i)=>'<option value="'+i+'" '+(i===n?'selected':'')+'>'+esc(v)+'</option>').join('')
+let ideas
+function guide(){
+let base=room.startsWith("Habitación")?"Dormitorio":Object.keys(guides).find(r=>room.toLowerCase().includes(r.toLowerCase()))
+ideas=[...(guides[base]||guides.General),...common].filter(x=>!(room==="Baño"&&x[0].includes("zócalos"))&&!(room==="Baño"&&x[0].includes("mampara"))&&!(room.startsWith("Living")&&x[0].includes("alacenas"))&&!(room==="Exterior"&&common.includes(x))&&!(x[0].includes("pintura")&&data.tasks.some(t=>t.room===room&&t.name==="Pintar"))).filter(x=>!data.tasks.some(t=>t.room===room&&t.name===x[0]))
+$('view').innerHTML='<div class="row"><h2>Recorré tu casa</h2><small>'+data.seen.length+' de '+data.rooms.length+' ambientes revisados</small></div><p>Elegí dónde empezar. Al cambiar de ambiente se guardan las opciones marcadas.</p><div class="rooms">'+data.rooms.map((r,i)=>'<button class="'+(room===r?'active':'')+'" onclick="switchRoom('+i+')">'+(data.seen.includes(r)?'✓ ':'')+esc(r)+'</button>').join('')+'<button onclick="newRoom()">＋ Ambiente</button></div><div class="row"><h3>¿Qué te falta en '+esc(room)+'?</h3><button class="plain" onclick="edit()">＋ Otra tarea</button></div><div class="ideas">'+ideas.map(([name,k,p],i)=>'<label class="idea"><input type="checkbox" value="'+i+'"><span>'+esc(name)+'<small>'+types[k]+' · Prioridad '+prior[p].toLowerCase()+'</small></span></label>').join('')+'</div><div class="row actions"><small>Podés cambiar las prioridades en Tareas.</small><div class="line"><button onclick="finish()">Marcar revisado y seguir</button><button class="primary" onclick="addSelected(true)">Agregar a tareas →</button></div></div>'}
+function addSelected(open=false){let boxes=[...document.querySelectorAll('.idea input:checked')];if(!boxes.length){if(open)toast('Marcá al menos una opción');return}
+for(let b of boxes){let [name,k,p]=ideas[b.value];data.tasks.push({room,name,k,p,s:0,cost:null,paid:null,note:''})}
+filters=[0,0,0,0,0];if(open)tab=1;save('Tareas agregadas · '+boxes.length)}
+function switchRoom(i){addSelected();room=data.rooms[i];guide()}
+function finish(){addSelected();if(!data.seen.includes(room))data.seen.push(room);let next=data.rooms.find(r=>!data.seen.includes(r));if(next)room=next;else tab=1;save()}
+function newRoom(){let r=prompt('Nombre del ambiente, por ejemplo Dormitorio 2')?.trim();if(!r)return;addSelected();room=data.rooms.find(x=>x.toLowerCase()===r.toLowerCase())||r;if(!data.rooms.includes(room))data.rooms.push(room);save()}
+function row(t){let i=data.tasks.indexOf(t);return '<div class="task"><input type="checkbox" aria-label="Completada" '+(t.s===2?'checked':'')+' onchange="data.tasks['+i+'].s=this.checked?2:0;save()"><button class="plain" onclick="edit('+i+')">'+esc(t.name)+'<small>'+esc(t.room)+' · '+types[t.k]+' · '+states[t.s]+who(t)+'</small></button><span class="tag p'+t.p+'">'+prior[t.p]+'</span><b>'+(t.s===2?(t.paid===null?'Sin gasto registrado':money(t.paid)+' pagado'):t.cost===null?'A cotizar':(autoPrice(t)?'≈ ':'')+money(rest(t)))+'</b></div>'}
+function list(){
+let [r,k,p,s,o]=filters,a=data.tasks.filter(t=>(!r||t.room===data.rooms[r-1])&&(!k||t.k===k-1)&&(!p||t.p===p-1)&&(s===0?t.s!==2:s===4||t.s===s-1))
+a.sort((x,y)=>[x.p-y.p,Number(x.cost===null)-Number(y.cost===null)||rest(x)-rest(y),rest(y)-rest(x),x.room.localeCompare(y.room),x.k-y.k][o])
+$('view').innerHTML='<div class="row"><h2>Mis tareas</h2><button onclick="edit()">＋ Agregar</button></div><div class="line">'+[['Ambientes',...data.rooms],['Tipos',...types],['Prioridades',...prior],['Por hacer',...states,'Todas'],['Por prioridad','Menor saldo','Mayor saldo','Por ambiente','Por tipo']].map((arr,i)=>'<select aria-label="'+arr[0]+'" onchange="filters['+i+']=this.selectedIndex;list()">'+opts(arr,filters[i])+'</select>').join('')+'<button class="plain" onclick="filters.fill(0);list()">Limpiar</button></div><p class="actions">'+a.length+' tareas · Saldo estimado '+money(sum(a,rest))+' · '+unknown(a)+' sin monto</p><small>≈ indica un precio orientativo con cantidades supuestas. Tocá cada tarea para editarla o cargar precios. Marcá la casilla cuando termines. Las hechas salen de «Por hacer».</small>'+(a.map(row).join('')||'<div class="empty">No hay tareas en esta vista. <button onclick="change(0)">Ir al recorrido</button></div>')}
+function budget(){
+let a=data.tasks.filter(t=>t.s!==2),left=data.limit,plan=[]
+for(let t of a.filter(t=>t.cost!==null).sort((x,y)=>x.p-y.p||rest(x)-rest(y)))if(left!==null&&rest(t)<=left){plan.push(t);left-=rest(t)}
+$('view').innerHTML=scenario(a)+'<h2>¿Para qué alcanza?</h2><p>Ingresá cuánto podés gastar de ahora en adelante, descontando lo que ya pagaste.</p><form class="line" onsubmit="event.preventDefault();data.limit=$(\'limit\').valueAsNumber||($(\'limit\').value?0:null);save()"><input id="limit" type="number" min="0" step="0.01" placeholder="Disponible en $" value="'+(data.limit??'')+'"><button class="primary">Calcular</button></form>'+(left===null?'':'<h3 class="actions">Podés cubrir '+plan.length+(plan.length===1?' tarea':' tareas')+' · Sobran '+money(left)+'</h3><p>Primero se eligen las de mayor prioridad y menor saldo que entran en el monto. Se omiten '+unknown(a)+' sin monto.</p>'+plan.map(row).join('')+ (a.some(t=>!t.p&&!plan.includes(t))?'<p class="danger">Quedan tareas de prioridad alta fuera del plan.</p>':''))+'<h3 class="actions">Saldo por ambiente</h3><p>Abrí un ambiente y tocá una tarea para ajustar sus medidas o su precio.</p>'+data.rooms.filter(r=>a.some(t=>t.room===r)).map(r=>{let g=a.filter(t=>t.room===r);return '<details class="sum"><summary style="cursor:pointer">'+esc(r)+' · '+g.length+' tareas · <b>'+money(sum(g,rest))+'</b></summary>'+g.map(row).join('')+'</details>'}).join('')+'<p class="actions">Las tareas hechas se consideran saldadas. El gasto suma solo los pagos que registraste.</p><h3>Sin monto</h3>'+(a.filter(t=>t.cost===null).map(row).join('')||'Todas tienen un monto. Confirmá las estimaciones con proveedores.')}
+function show(title,body){$('modal').innerHTML='<div class="row"><h2>'+title+'</h2><button aria-label="Cerrar" onclick="$(\'modal\').close()">✕</button></div>'+body;$('modal').showModal()}
+function edit(i){
+if(tab===0)addSelected()
+let t=data.tasks[i]||{name:'',room,k:7,s:0,p:1,note:''}
+show(i===undefined?'Nueva tarea':'Editar tarea','<form id="taskform"><label>¿Qué hay que hacer?<input id="taskname" required placeholder="Ej. Colocar la puerta" value="'+esc(t.name)+'"></label><div class="grid">'+[['Ambiente',data.rooms,data.rooms.indexOf(t.room)],['Tipo',types,t.k],['Prioridad',prior,t.p],['Estado',states,t.s]].map(([label,a,n],j)=>'<label>'+label+'<select id="f'+j+'">'+opts(a,n)+'</select></label>').join('')+'</div><p><small>Alta si hay riesgo, daño o bloquea otro trabajo. Media si complica el día a día. Baja si puede esperar.</small></p><div class="grid">'+['Estimado total','Ya pagado'].map((x,j)=>'<label>'+x+' ($)<input id="amt'+j+'" type="number" step="0.01" min="0" placeholder="'+(j?'Sin pagos':'A cotizar')+'" value="'+([t.cost,t.paid][j]??'')+'"></label>').join('')+'</div><label>Notas y próximo paso<textarea id="note" placeholder="A quién llamar, medidas, materiales…">'+esc(t.note)+'</textarea></label><small>Al marcarla hecha, el saldo pasa a cero. Anotá el pago final para que figure en el gasto.</small><div class="row actions">'+(i===undefined?'<span></span>':'<button type="button" class="danger" id="del">Eliminar</button>')+'<button class="primary">Guardar tarea</button></div></form>')
+estimateBox(t)
+if($('del'))$('del').onclick=()=>{if(confirm('¿Eliminar esta tarea?')){data.tasks.splice(i,1);$('modal').close();save()}}
+$('taskform').onsubmit=e=>{e.preventDefault();let name=$('taskname').value.trim();if(!name)return $('taskname').focus()
+let [r,k,p,s]=[0,1,2,3].map(n=>$('f'+n).selectedIndex),[cost,paid]=[0,1].map(n=>$('amt'+n).value===''?null:$('amt'+n).valueAsNumber)
+data.tasks[i??data.tasks.length]={...($('auto')?{code:t.code,qty:$('auto').checked?$('qty').valueAsNumber:t.qty,auto:$('auto').checked}:{}),name,room:data.rooms[r],k,p,s,cost,paid,note:$('note').value}
+if(i===undefined){filters=[0,0,0,s===2?4:0,0];tab=1}
+$('modal').close();save()}}
+function backup(){if(tab===0&&!blocked)addSelected();show('Mis datos','<p>Los cambios se guardan en el tablero compartido. Las copias descargadas contienen datos privados sin cifrar. Restaurar una copia reemplaza los datos para ambos.</p><button class="primary" id="download">Descargar copia</button><hr><label>Recuperar una copia JSON<input type="file" id="file" accept=".json"></label><small>La copia reemplazará la lista actual después de confirmar.</small>')
+$('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='MiCasa-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+$('file').onchange=async e=>{try{let d=verify(JSON.parse(await e.target.files[0].text()));if(confirm('¿Reemplazar los datos actuales por la copia de '+d.tasks.length+' tareas?')){data=d;room=d.rooms[0];tab=1;filters.fill(0);$('modal').close();save()}}catch{alert('La copia no es válida.')}}}
+const endpoint='https://beoltfdlwdoxldhyoicb.supabase.co/rest/v1/rpc/sincronizar',apikey='sb_publishable_jN7fEenbDxMkFwkJo7DlgA__qoOpuxW'
+let ver=0,secret,token,busy=false,queued=false,blocked=false,polling=false
+const enc=new TextEncoder(),hex=b=>Array.from(new Uint8Array(b),x=>x.toString(16).padStart(2,'0')).join('')
+function status(s){$('status').textContent=s}
+function share(){show('Compartir acceso','<p>Quien tenga este enlace puede ver y editar el presupuesto. Compartilo solo en privado.</p><button class="primary" id="copy">Copiar enlace privado</button><p id="copied"></p>')
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);$('copied').textContent='Enlace copiado'}catch{prompt('Copiá este enlace',location.href)}}}
+async function rpc(extra={}){
+const res=await fetch(endpoint,{method:'POST',headers:{apikey,'Content-Type':'application/json'},body:JSON.stringify({llave:token,...extra}),signal:AbortSignal.timeout(18000)})
+if(!res.ok)throw Error('offline')
+return res.json()}
+async function pack(){
+const iv=crypto.getRandomValues(new Uint8Array(12))
+const buf=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},secret,enc.encode(JSON.stringify({data,prices}))))
+return btoa(Array.from([...iv,...buf],n=>String.fromCharCode(n)).join(''))}
+async function applyCloud(r){
+const buf=Uint8Array.from(atob(r.body),x=>x.charCodeAt(0))
+const obj=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},secret,buf.slice(12))))
+if(ver&&editing())return
+data=verify(obj.data);prices=obj.prices;ver=r.v
+if(!data.rooms.includes(room))room=data.rooms[0]
+render();status('Sincronizado · versión '+ver)}
+function editing(){return busy||blocked||queued||$('modal').open||document.querySelector('.idea input:checked')||document.activeElement?.id==='limit'||$('limit')?.value!==undefined&&$('limit').value!==String(data.limit??'')}
+async function poll(){
+if(!ver||editing()||polling||document.hidden)return
+polling=true
+try{let r=await rpc({anterior:ver});if(!r)throw Error();if(r.v>ver&&!editing())await applyCloud(r);else if(!editing())status('Sincronizado · versión '+ver)}
+catch{if(!editing())status('Sin conexión · reintentando')}finally{polling=false}}
+function save(){render();queued=true;if(!busy&&!blocked)flush()}
+async function flush(){
+busy=true;status('Guardando…')
+try{while(queued){
+queued=false
+let r=await rpc({anterior:ver,nuevo:await pack()})
+if(!r){blocked=true;queued=true;status('Conflicto de edición')
+$('warn').innerHTML='Otra edición llegó primero. Tus cambios no se subieron. Descargá una copia y volvé a cargar la versión compartida para repetir el cambio. <button onclick="backup()">Guardar copia</button> <button onclick="location.reload()">Recargar</button>';return}
+ver=r.v}
+$('warn').textContent='';status('Sincronizado · versión '+ver);toast('Cambios guardados')}
+catch{queued=true;status('Sin guardar');$('warn').innerHTML='No se pudo confirmar el guardado. No cierres la página. <button onclick="if(!busy)flush()">Reintentar</button>'}
+finally{busy=false}}
+window.addEventListener('beforeunload',e=>{if(queued||busy){e.preventDefault();e.returnValue=''}})
+window.addEventListener('hashchange',()=>location.reload())
+async function start(){
+let k=location.hash.slice(1)
+if(!/^[a-f0-9]{64}$/.test(k))return
+$('access').textContent='Abriendo el tablero…'
+try{
+secret=await crypto.subtle.importKey('raw',Uint8Array.from(k.match(/../g),s=>parseInt(s,16)),'AES-GCM',false,['encrypt','decrypt'])
+token=hex(await crypto.subtle.digest('SHA-256',enc.encode('access:'+k)))
+let r=await rpc();if(!r){$('access').textContent='Este enlace no da acceso. Pedí el enlace privado completo.';return}
+await applyCloud(r);$('gate').hidden=true;$('app').hidden=false
+setInterval(poll,12000);document.addEventListener('visibilitychange',poll)
+}catch{$('access').textContent='No se pudo abrir. Comprobá tu conexión y volvé a intentar.'}}
+$('enter').onsubmit=e=>{e.preventDefault();const k=$('invite').value.trim().split('#').pop();if(/^[a-f0-9]{64}$/.test(k)){if(location.hash==='#'+k)location.reload();else location.hash=k}else $('access').textContent='Pegá el enlace privado completo.'}
+start()
+</script></html>
